@@ -1,0 +1,64 @@
+{
+  "es": {
+    "meta": {
+      "title": "Productos en Liquidación | CAD Import Inc",
+      "description": "Catálogo privado de productos en liquidación por bodega y fecha de expiración."
+    },
+    "header": {
+      "badge": "Inventario de Liquidación",
+      "title": "Productos en Liquidación",
+      "subtitle": "Consulta disponibilidad por bodega, código de barras y fecha de expiración."
+    },
+    "filters": {
+      "searchLabel": "Buscar por nombre o código de barras",
+      "searchPlaceholder": "Ej. Cancun, 01-0283, Fixion...",
+      "warehouseLabel": "Bodega",
+      "allWarehouses": "Todas",
+      "expFromLabel": "Expiración desde",
+      "expToLabel": "Expiración hasta",
+      "clearButton": "Limpiar filtros",
+      "showing": "Mostrando",
+      "of": "de",
+      "products": "productos"
+    },
+    "card": {
+      "barcodeLabel": "Código",
+      "expirationLabel": "Exp:"
+    },
+    "empty": {
+      "title": "No se encontraron productos",
+      "subtitle": "Intenta ajustar el nombre, código de barras, bodega o rango de expiración."
+    }
+  },
+  "en": {
+    "meta": {
+      "title": "Clearance & Liquidation Products | CAD Import Inc",
+      "description": "Private clearance product catalog by warehouse and expiration date."
+    },
+    "header": {
+      "badge": "Liquidation Inventory",
+      "title": "Liquidation Products",
+      "subtitle": "Browse availability by warehouse, barcode, and expiration date."
+    },
+    "filters": {
+      "searchLabel": "Search by name or barcode",
+      "searchPlaceholder": "E.g. Cancun, 01-0283, Fixion...",
+      "warehouseLabel": "Warehouse",
+      "allWarehouses": "All",
+      "expFromLabel": "Expiration from",
+      "expToLabel": "Expiration to",
+      "clearButton": "Clear filters",
+      "showing": "Showing",
+      "of": "of",
+      "products": "products"
+    },
+    "card": {
+      "barcodeLabel": "Barcode",
+      "expirationLabel": "Exp:"
+    },
+    "empty": {
+      "title": "No matching products found",
+      "subtitle": "Try adjusting your search term, warehouse, or expiration date range."
+    }
+  }
+}

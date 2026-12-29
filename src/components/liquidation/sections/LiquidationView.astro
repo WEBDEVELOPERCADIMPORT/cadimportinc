@@ -1,0 +1,260 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import {
+  WAREHOUSES,
+  type LiquidationProduct,
+} from "../../../services/liquidation/liquidation.service";
+import liquidationContent from "../../../data/site-liquidation-content.json";
+import LiquidationCard from "../components/LiquidationCard.astro";
+
+interface Props {
+  products: LiquidationProduct[];
+  lang: Lang;
+}
+
+const { products, lang } = Astro.props;
+const t = liquidationContent[lang] ?? liquidationContent.es;
+---
+
+<section class="bg-slate-50 min-h-[75vh] py-8 sm:py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Compact Header -->
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center rounded-full bg-[var(--color-cad-teal)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-cad-teal-dark)] ring-1 ring-inset ring-[var(--color-cad-teal)]/20 mb-2">
+          {t.header.badge}
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-cad-navy)]">
+          {t.header.title}
+        </h1>
+        <p class="mt-1 text-sm text-slate-600">
+          {t.header.subtitle}
+        </p>
+      </div>
+
+      <div class="text-xs sm:text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg px-3.5 py-2 self-start sm:self-auto shadow-2xs">
+        {t.filters.showing}{" "}
+        <span id="liq-visible-count" class="font-bold text-[var(--color-cad-navy)]">
+          {products.length}
+        </span>{" "}
+        {t.filters.of}{" "}
+        <span id="liq-total-count" class="font-bold text-slate-800">
+          {products.length}
+        </span>{" "}
+        {t.filters.products}
+      </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-xs mb-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-end">
+        <!-- Search by Name or Barcode -->
+        <div class="md:col-span-5">
+          <label
+            for="liq-search-input"
+            class="block text-xs font-semibold text-slate-700 mb-1.5"
+          >
+            {t.filters.searchLabel}
+          </label>
+          <div class="relative">
+            <svg
+              aria-hidden="true"
+              class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+            <input
+              id="liq-search-input"
+              type="search"
+              placeholder={t.filters.searchPlaceholder}
+              class="cad-input pl-9"
+            />
+          </div>
+        </div>
+
+        <!-- Custom Expiration Date From -->
+        <div class="md:col-span-3">
+          <label
+            for="liq-exp-from"
+            class="block text-xs font-semibold text-slate-700 mb-1.5"
+          >
+            {t.filters.expFromLabel}
+          </label>
+          <input id="liq-exp-from" type="date" class="cad-input" />
+        </div>
+
+        <!-- Custom Expiration Date To -->
+        <div class="md:col-span-3">
+          <label
+            for="liq-exp-to"
+            class="block text-xs font-semibold text-slate-700 mb-1.5"
+          >
+            {t.filters.expToLabel}
+          </label>
+          <input id="liq-exp-to" type="date" class="cad-input" />
+        </div>
+
+        <!-- Clear Filters -->
+        <div class="md:col-span-1 flex md:justify-end">
+          <button
+            id="liq-clear-btn"
+            type="button"
+            class="w-full md:w-auto px-3 py-2.5 rounded-md border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer whitespace-nowrap"
+          >
+            {t.filters.clearButton}
+          </button>
+        </div>
+      </div>
+
+      <!-- Warehouse Filter Pills -->
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-slate-600 mr-1">
+          {t.filters.warehouseLabel}:
+        </span>
+        <button
+          type="button"
+          data-warehouse-filter="ALL"
+          aria-pressed="true"
+          class="liq-warehouse-btn px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-[var(--color-cad-navy)] text-white shadow-2xs"
+        >
+          {t.filters.allWarehouses}
+        </button>
+        {
+          WAREHOUSES.map((warehouse) => (
+            <button
+              type="button"
+              data-warehouse-filter={warehouse}
+              aria-pressed="false"
+              class="liq-warehouse-btn px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"
+            >
+              {warehouse}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Compact Products Grid -->
+    <div
+      id="liq-products-grid"
+      class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4"
+    >
+      {products.map((product) => <LiquidationCard product={product} lang={lang} />)}
+    </div>
+
+    <!-- Empty State -->
+    <div
+      id="liq-empty-state"
+      class:list={[
+        "text-center py-14 px-4 bg-white rounded-xl border border-dashed border-slate-300 mt-4",
+        { hidden: products.length > 0 },
+      ]}
+    >
+      <p class="text-base font-semibold text-slate-800">{t.empty.title}</p>
+      <p class="mt-1 text-sm text-slate-500">{t.empty.subtitle}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initLiquidationFilters() {
+    const searchInput = document.getElementById("liq-search-input") as HTMLInputElement | null;
+    const expFromInput = document.getElementById("liq-exp-from") as HTMLInputElement | null;
+    const expToInput = document.getElementById("liq-exp-to") as HTMLInputElement | null;
+    const clearBtn = document.getElementById("liq-clear-btn") as HTMLButtonElement | null;
+    const warehouseBtns = document.querySelectorAll<HTMLButtonElement>(".liq-warehouse-btn");
+    const cards = document.querySelectorAll<HTMLElement>("[data-liquidation-card]");
+    const visibleCountEl = document.getElementById("liq-visible-count");
+    const emptyStateEl = document.getElementById("liq-empty-state");
+    const gridEl = document.getElementById("liq-products-grid");
+
+    if (!searchInput || !expFromInput || !expToInput || !gridEl) return;
+    if (gridEl.dataset.initialized === "true") return;
+    gridEl.dataset.initialized = "true";
+
+    let activeWarehouse = "ALL";
+
+    function updateWarehouseButtons() {
+      warehouseBtns.forEach((btn) => {
+        const val = btn.dataset.warehouseFilter || "ALL";
+        const isActive = val === activeWarehouse;
+        btn.setAttribute("aria-pressed", String(isActive));
+        if (isActive) {
+          btn.classList.remove("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+          btn.classList.add("bg-[var(--color-cad-navy)]", "text-white", "shadow-2xs");
+        } else {
+          btn.classList.remove("bg-[var(--color-cad-navy)]", "text-white", "shadow-2xs");
+          btn.classList.add("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+        }
+      });
+    }
+
+    function applyFilters() {
+      const query = (searchInput?.value || "").trim().toLowerCase();
+      const expFrom = expFromInput?.value || "";
+      const expTo = expToInput?.value || "";
+
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name || "";
+        const barcode = card.dataset.barcode || "";
+        const warehouse = card.dataset.warehouse || "";
+        const expiration = card.dataset.expiration || "";
+
+        const matchesQuery =
+          !query || name.includes(query) || barcode.includes(query);
+        const matchesWarehouse =
+          activeWarehouse === "ALL" || warehouse === activeWarehouse;
+        const matchesFrom = !expFrom || expiration >= expFrom;
+        const matchesTo = !expTo || expiration <= expTo;
+
+        const isVisible =
+          matchesQuery && matchesWarehouse && matchesFrom && matchesTo;
+
+        card.classList.toggle("hidden", !isVisible);
+        if (isVisible) visibleCount += 1;
+      });
+
+      if (visibleCountEl) {
+        visibleCountEl.textContent = String(visibleCount);
+      }
+
+      if (emptyStateEl) {
+        emptyStateEl.classList.toggle("hidden", visibleCount > 0);
+      }
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    expFromInput.addEventListener("change", applyFilters);
+    expToInput.addEventListener("change", applyFilters);
+
+    warehouseBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeWarehouse = btn.dataset.warehouseFilter || "ALL";
+        updateWarehouseButtons();
+        applyFilters();
+      });
+    });
+
+    clearBtn?.addEventListener("click", () => {
+      searchInput.value = "";
+      expFromInput.value = "";
+      expToInput.value = "";
+      activeWarehouse = "ALL";
+      updateWarehouseButtons();
+      applyFilters();
+    });
+  }
+
+  initLiquidationFilters();
+  document.addEventListener("astro:page-load", initLiquidationFilters);
+</script>

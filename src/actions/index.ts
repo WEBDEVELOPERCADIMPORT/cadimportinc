@@ -12,6 +12,7 @@ import { submitNewDistributor } from "./forms/submitNewDistributor.action";
 import { submitLearnMore } from "./forms/submitLearnMore.action";
 import { getEmployees } from "./employees/getEmployees.action";
 import { getEmployeeBySlug } from "./employees/getEmployeeBySlug.action";
+import { getLiquidationProducts } from "./liquidation/getLiquidationProducts.action";
 
 export const server = {
   // Reviews
@@ -29,6 +30,9 @@ export const server = {
   getProducts,
   getProductsByBrand,
   getProductById,
+
+  // Liquidation
+  getLiquidationProducts,
 
   // Employees / Digital Business Cards
   getEmployees,
